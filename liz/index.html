@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para Liz ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Pacifico&family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              handwriting: ['Pacifico', 'cursive'],
+              sans: ['Quicksand', 'sans-serif'],
+              fantasy: ['Cinzel', 'serif'],
+            },
+            colors: {
+              romantic: {
+                50: '#fff1f2',
+                100: '#ffe4e6',
+                200: '#fecdd3',
+                300: '#fda4af',
+                400: '#fb7185',
+                500: '#f43f5e',
+                600: '#e11d48',
+                700: '#be123c',
+              },
+              gold: {
+                100: '#fef9c3',
+                300: '#fde047',
+                500: '#eab308',
+                600: '#ca8a04',
+              }
+            },
+            animation: {
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'float': 'float 6s ease-in-out infinite',
+              'fall': 'fall 4s linear forwards',
+              'slash': 'slash 0.5s ease-out forwards',
+              'spin-slow': 'spin 8s linear infinite',
+              'float-up': 'float-up 2s ease-out infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              fall: {
+                '0%': { transform: 'translateY(-10vh) rotate(0deg)', opacity: '1' },
+                '100%': { transform: 'translateY(60vh) rotate(360deg)', opacity: '0' },
+              },
+              slash: {
+                '0%': { width: '0%', opacity: '0.8' },
+                '50%': { opacity: '1' },
+                '100%': { width: '200%', opacity: '0' },
+              },
+              'float-up': {
+                '0%': { transform: 'translateY(0) scale(0.5)', opacity: '0' },
+                '50%': { opacity: '1' },
+                '100%': { transform: 'translateY(-40px) scale(1.2)', opacity: '0' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #fff1f2;
+        overflow-x: hidden;
+        touch-action: manipulation; /* Improves touch response */
+      }
+      /* Custom animations for the game items */
+      @keyframes fall-slow {
+        from { top: -50px; transform: rotate(0deg); }
+        to { top: 100%; transform: rotate(360deg); }
+      }
+      .falling-item {
+        position: absolute;
+        animation-name: fall-slow;
+        animation-timing-function: linear;
+        animation-fill-mode: forwards;
+        cursor: pointer;
+        user-select: none;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
